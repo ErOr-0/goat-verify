@@ -1,0 +1,22 @@
+{
+  "tiers": {
+    "small": { "writer": "deepseek/deepseek-v4.1-flash", "reviewer": "z-ai/glm-5.3-flash", "next": "standard" },
+    "standard": { "writer": "z-ai/glm-5.3-flash", "reviewer": "xiaomi/mimo-v2.6-pro", "next": "hard" },
+    "hard": { "writer": "xiaomi/mimo-v2.6-pro", "reviewer": "zai-org/glm-5.3", "next": "last" },
+    "last": { "writer": "zai-org/glm-5.3", "reviewer": "xiaomi/mimo-v2.6-pro", "next": null }
+  },
+  "explorer": "deepseek/deepseek-v4.1-flash",
+  "architect": "xiaomi/mimo-v2.6-pro",
+  "attemptsPerTier": 2,
+  "maxTiers": 3,
+  "workerTimeoutMinutes": 20,
+  "reviewTimeoutMinutes": 8,
+  "inlinePatchChars": 6000,
+  "editLimits": { "files": 3, "lines": 30 },
+  "commandTimeoutMinutes": 10,
+  "sensitive": [
+    "**/*auth*", "**/*auth*/**", "**/*password*", "**/*permission*", "**/*payment*", "**/*payment*/**",
+    "**/*invoice*", "**/*ledger*", "**/*posting*", "**/*tax*", "**/*currency*", "**/*.sql",
+    "**/migrations/**", "**/appsettings*.json", "**/.env*"
+  ]
+}

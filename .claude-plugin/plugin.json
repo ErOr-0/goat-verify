@@ -1,0 +1,11 @@
+{
+  "name": "goat",
+  "displayName": "goat",
+  "version": "0.1.0",
+  "description": "Claude plans, Command Code models write the code, and a script gives a PASS / FAIL / BLOCKED verdict from tests it runs itself.",
+  "author": {
+    "name": "MD Fahim Hossen"
+  },
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
+}

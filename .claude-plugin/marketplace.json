@@ -1,0 +1,11 @@
+{
+  "name": "goat-skills",
+  "owner": { "name": "MD Fahim Hossen" },
+  "plugins": [
+    {
+      "name": "goat",
+      "source": "./",
+      "description": "Claude plans, Command Code models write the code, and a script gives a PASS / FAIL / BLOCKED verdict from tests it runs itself."
+    }
+  ]
+}
