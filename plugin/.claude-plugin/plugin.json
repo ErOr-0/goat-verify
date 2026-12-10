@@ -1,6 +1,6 @@
 {
   "name": "goat-verify",
-  "displayName": "goat",
+  "displayName": "GOAT Verify",
   "version": "0.1.0",
   "description": "Claude plans, Command Code models write the code, and a script gives a PASS / FAIL / BLOCKED verdict from tests it runs itself.",
   "author": {
