@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { findSlop, judge, matches, TEST_GLOBS } from '../skills/goat/gates.mjs';
+import { findSlop, judge, matches, TEST_GLOBS } from '../gates.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const goatScript = join(here, '..', 'skills', 'goat', 'goat.mjs');
+const goatScript = join(here, '..', 'goat.mjs');
 const fakeWorker = `"${process.execPath}" "${join(here, 'fake-worker.mjs')}"`;
 const made = [];
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true, maxRetries: 3 })));
@@ -371,7 +371,7 @@ describe('time limits', () => {
   it('kills a worker that hangs, and reports BLOCKED', () => {
     const box = mkdtempSync(join(tmpdir(), 'goat-route-'));
     made.push(box);
-    const routing = JSON.parse(readFileSync(join(here, '..', 'skills', 'goat', 'routing.json'), 'utf8'));
+    const routing = JSON.parse(readFileSync(join(here, '..', 'routing.json'), 'utf8'));
     routing.workerTimeoutMinutes = 0.04;
     writeFileSync(join(box, 'routing.json'), JSON.stringify(routing));
     const { result, file } = goat(repository(), { writes: [{ hang: true }] }, [...REPRO, '--tier', 'hard'], {

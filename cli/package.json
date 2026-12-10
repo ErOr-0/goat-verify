@@ -1,0 +1,14 @@
+{
+  "name": "goat-verify",
+  "version": "0.1.0",
+  "description": "Runs Command Code models on a coding task and gives a PASS / FAIL / BLOCKED verdict from tests it runs itself.",
+  "license": "MIT",
+  "author": "MD Fahim Hossen",
+  "repository": { "type": "git", "url": "git+https://github.com/ErOr-0/goat.git", "directory": "cli" },
+  "homepage": "https://github.com/ErOr-0/goat#readme",
+  "bin": { "goat-verify": "goat.mjs" },
+  "files": ["goat.mjs", "gates.mjs", "prompts.mjs", "exec.mjs", "routing.json"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/goat.test.mjs" },
+  "keywords": ["claude-code", "command-code", "ai", "verification", "tdd"]
+}

@@ -34,13 +34,14 @@ shortcut checks and a size limit, then Claude reads the patch. It takes seconds.
 - [Command Code](https://commandcode.ai), installed and logged in (`command-code login`)
 - Node.js 20 or newer, and git
 
-Nothing else: no MCP server and no helper program.
+Nothing else to set up: the skill runs the checker with `npx goat-verify`, which npm downloads
+the first time. The plugin is in `plugin/` and the checker's source is in `cli/`.
 
 ## Install
 
 ```
 claude plugin marketplace add ErOr-0/goat
-claude plugin install goat@goat-skills
+claude plugin install goat-verify@goat-skills
 ```
 
 Then tell Claude to use it for code changes, for example in your `CLAUDE.md`:
@@ -55,7 +56,7 @@ To check that the tools and models are still there, ask Claude to "run goat doct
 
 ## Change the models
 
-Edit [skills/goat/routing.json](skills/goat/routing.json). `sensitive` lists the file patterns for which
+Edit [cli/routing.json](cli/routing.json). `sensitive` lists the file patterns for which
 Claude reads the patch even after a PASS.
 
 ## What it cannot do
@@ -74,8 +75,9 @@ Claude reads the patch even after a PASS.
 
 ## Develop
 
-```powershell
-node --test test/goat.test.mjs
+```
+cd cli
+npm test
 ```
 
 The tests use a fake worker, so they cost no credits.

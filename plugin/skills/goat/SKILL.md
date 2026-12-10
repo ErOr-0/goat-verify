@@ -10,7 +10,7 @@ Spend as little as you can: do not read files that a worker can read for you.
 
 Command (the same in PowerShell and Bash):
 
-    node "${CLAUDE_SKILL_DIR}/goat.mjs" <how|why|options|run|doctor> ...
+    npx -y goat-verify@0.1.0 <how|why|options|run|doctor> ...
 
 ## 1. Understand, only if you need to
 
@@ -78,11 +78,12 @@ that assertion.
 | `standard` | normal bug or feature | GLM 5.3 Flash, MiMo V2.6 Pro |
 | `hard` | several modules, concurrency, money, or a failed `standard` run | MiMo V2.6 Pro, GLM 5.3 |
 
-A failed tier moves up by itself. Models are set in `routing.json`.
+A failed tier moves up by itself. Models are set in a routing file: copy the package's `routing.json`, edit it, and set the
+`GOAT_ROUTING` environment variable to its path.
 
 ## 6. Run
 
-    node "${CLAUDE_SKILL_DIR}/goat.mjs" run --dir REPO --task task.md --tier standard --kind bug --check "dotnet test path/to/Tests.csproj"
+    npx -y goat-verify@0.1.0 run --dir REPO --task task.md --tier standard --kind bug --check "dotnet test path/to/Tests.csproj"
 
 Always set `run_in_background: true`: a run can take 5 to 30 minutes. Do not poll it.
 
