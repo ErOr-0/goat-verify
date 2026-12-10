@@ -54,6 +54,19 @@ for every run is in `.goat/runs/` inside that repository (ignored by git on your
 
 To check that the tools and models are still there, ask Claude to "run goat doctor".
 
+## Where your data goes
+
+goat has no server of its own and keeps nothing outside your machine. It does send data to
+other services:
+
+- **Command Code and the model providers it uses.** The task text and the code the worker
+  reads in your repository go to the models named in `routing.json`, through your own Command
+  Code account. Their terms and retention apply.
+- **npm.** `npx` downloads the `goat-verify` package from the npm registry.
+
+Evidence for each run (prompts, replies, test output, patches) is written to `.goat/runs/` in
+your repository and stays there.
+
 ## Change the models
 
 Edit [cli/routing.json](cli/routing.json). `sensitive` lists the file patterns for which

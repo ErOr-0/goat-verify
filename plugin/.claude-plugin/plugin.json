@@ -9,5 +9,15 @@
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/ErOr-0/goat",
-  "homepage": "https://github.com/ErOr-0/goat"
+  "homepage": "https://github.com/ErOr-0/goat",
+  "keywords": [
+    "verification",
+    "testing",
+    "tdd",
+    "code-review",
+    "command-code",
+    "multi-model"
+  ],
+  "supportUrl": "https://github.com/ErOr-0/goat/issues",
+  "documentationUrl": "https://github.com/ErOr-0/goat#readme"
 }
